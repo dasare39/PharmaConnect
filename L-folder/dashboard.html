@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PharmaConnect dashboard for patients and pharmacists to manage requests and prescriptions.">
+  <title>PharmaConnect Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="fas fa-pills"></i>
+          <span>PharmaConnect</span>
+        </div>
+        <button class="sidebar-toggle" aria-label="Toggle sidebar">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <ul>
+          <li class="nav-item active">
+            <a href="#dashboard" class="nav-link">
+              <i class="fas fa-tachometer-alt"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#profile" class="nav-link">
+              <i class="fas fa-user"></i>
+              <span>Profile</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#notifications" class="nav-link">
+              <i class="fas fa-bell"></i>
+              <span>Notifications</span>
+              <span class="badge">3</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#messages" class="nav-link">
+              <i class="fas fa-envelope"></i>
+              <span>Messages</span>
+              <span class="badge">2</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#settings" class="nav-link">
+              <i class="fas fa-cog"></i>
+              <span>Settings</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="login.html" class="nav-link logout">
+              <i class="fas fa-sign-out-alt"></i>
+              <span>Logout</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <h1>Dashboard</h1>
+          <p class="breadcrumb">Home / Dashboard</p>
+        </div>
+        <div class="header-right">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search..." aria-label="Search">
+          </div>
+          <div class="user-menu">
+            <div class="user-info">
+              <img src="../images/user-avatar.jpg" alt="User Avatar" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiMwMDc3Y2MiLz4KPHN2ZyB4PSIxMiIgeT0iMTIiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAxMmMyLjIxIDAgNC0xLjc5IDQtNHMtMS43OS00LTQtNC00IDEuNzktNCA0IDEuNzkgNCA0IDR6bTAgMmMtMi42NyAwLTggMS4zNC04IDR2MmgxNnYtMmMwLTIuNjYtNS4zMy00LTgtNHoiLz4KPC9zdmc+Cjwvc3ZnPgo='">
+              <div class="user-details">
+                <span class="user-name">John Doe</span>
+                <span class="user-role">Patient</span>
+              </div>
+            </div>
+            <button class="role-switch" aria-label="Switch role">
+              <i class="fas fa-exchange-alt"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Role Switch Modal -->
+      <div class="role-switch-modal" id="roleModal">
+        <div class="modal-content">
+          <h3>Switch Role</h3>
+          <div class="role-options">
+            <button class="role-option active" data-role="patient">
+              <i class="fas fa-user"></i>
+              <span>Patient</span>
+            </button>
+            <button class="role-option" data-role="pharmacist">
+              <i class="fas fa-user-md"></i>
+              <span>Pharmacist</span>
+            </button>
+          </div>
+          <div class="modal-actions">
+            <button class="btn-secondary" onclick="closeRoleModal()">Cancel</button>
+            <button class="btn-primary" onclick="confirmRoleSwitch()">Switch</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Content -->
+      <div class="dashboard-content">
+        <!-- Patient Dashboard -->
+        <section id="patientView" class="content-section active">
+          <!-- Stats Cards -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-pills"></i>
+              </div>
+              <div class="stat-info">
+                <h3>12</h3>
+                <p>Active Prescriptions</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-calendar-check"></i>
+              </div>
+              <div class="stat-info">
+                <h3>5</h3>
+                <p>Upcoming Refills</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-hospital"></i>
+              </div>
+              <div class="stat-info">
+                <h3>3</h3>
+                <p>Nearby Pharmacies</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div class="stat-info">
+                <h3>2</h3>
+                <p>Pending Requests</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="quick-actions">
+            <h2>Quick Actions</h2>
+            <div class="action-grid">
+              <div class="action-card">
+                <i class="fas fa-search"></i>
+                <h3>Symptom Checker</h3>
+                <p>Search and get suggestions for drugs based on symptoms.</p>
+                <button class="btn-action">Start Check</button>
+              </div>
+              <div class="action-card">
+                <i class="fas fa-pills"></i>
+                <h3>Browse Drugs</h3>
+                <p>View drugs available from pharmacies with usage and dosage details.</p>
+                <button class="btn-action">Browse Now</button>
+              </div>
+              <div class="action-card">
+                <i class="fas fa-history"></i>
+                <h3>Order History</h3>
+                <p>Review your past requests and approved prescriptions.</p>
+                <button class="btn-action">View History</button>
+              </div>
+              <div class="action-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Find Pharmacies</h3>
+                <p>Locate nearby pharmacies and check drug availability.</p>
+                <button class="btn-action">Find Now</button>
+              </div>
+              <div class="action-card">
+                <i class="fas fa-calendar-plus"></i>
+                <h3>Schedule Refill</h3>
+                <p>Set up automatic refill reminders for your medications.</p>
+                <button class="btn-action">Schedule</button>
+              </div>
+              <div class="action-card">
+                <i class="fas fa-file-medical"></i>
+                <h3>Medical Records</h3>
+                <p>Access and manage your complete medical history.</p>
+                <button class="btn-action">View Records</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="recent-activity">
+            <h2>Recent Activity</h2>
+            <div class="activity-list">
+              <div class="activity-item">
+                <div class="activity-icon">
+                  <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="activity-content">
+                  <h4>Prescription Approved</h4>
+                  <p>Your request for Amoxicillin has been approved by Dr. Smith</p>
+                  <span class="activity-time">2 hours ago</span>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon">
+                  <i class="fas fa-clock"></i>
+                </div>
+                <div class="activity-content">
+                  <h4>Refill Reminder</h4>
+                  <p>Your prescription for Ibuprofen is due for refill in 3 days</p>
+                  <span class="activity-time">1 day ago</span>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon">
+                  <i class="fas fa-pills"></i>
+                </div>
+                <div class="activity-content">
+                  <h4>New Prescription</h4>
+                  <p>Dr. Johnson prescribed you Omeprazole for acid reflux</p>
+                  <span class="activity-time">3 days ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pharmacist Dashboard -->
+        <section id="pharmacistView" class="content-section">
+          <!-- Stats Cards -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-clipboard-list"></i>
+              </div>
+              <div class="stat-info">
+                <h3>8</h3>
+                <p>Pending Requests</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-check-circle"></i>
+              </div>
+              <div class="stat-info">
+                <h3>24</h3>
+                <p>Approved Today</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-users"></i>
+              </div>
+              <div class="stat-info">
+                <h3>156</h3>
+                <p>Active Patients</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <div class="stat-info">
+                <h3>89%</h3>
+                <p>Satisfaction Rate</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="quick-actions">
+            <h2>Quick Actions</h2>
+            <div class="action-grid">
+              <div class="action-card">
+                <i class="fas fa-clipboard-check"></i>
+                <h3>Review Requests</h3>
+                <p>Review and approve medication requests from patients.</p>
+                <button class="btn-action">Review Now</button>
+              </div>
+              <div class="action-card">
+                <i class="fas fa-check-circle"></i>
+                <h3>Approved Requests</h3>
+                <p>Manage your list of approved prescriptions.</p>
+                <button class="btn-action">View Approved</button>
+              </div>
+              <div class="action-card">
+                <i class="fas fa-users"></i>
+                <h3>Patient Profiles</h3>
+                <p>Access patient records and prescription history.</p>
+                <button class="btn-action">View Patients</button>
+              </div>
+              <div class="action-card">
+                <i class="fas fa-pills"></i>
+                <h3>Inventory Management</h3>
+                <p>Track drug inventory and manage stock levels.</p>
+                <button class="btn-action">Manage Stock</button>
+              </div>
+              <div class="action-card">
+                <i class="fas fa-chart-bar"></i>
+                <h3>Analytics</h3>
+                <p>View detailed reports and analytics.</p>
+                <button class="btn-action">View Reports</button>
+              </div>
+              <div class="action-card">
+                <i class="fas fa-cog"></i>
+                <h3>Pharmacy Settings</h3>
+                <p>Configure pharmacy settings and preferences.</p>
+                <button class="btn-action">Configure</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pending Requests -->
+          <div class="pending-requests">
+            <h2>Pending Requests</h2>
+            <div class="request-list">
+              <div class="request-item">
+                <div class="request-info">
+                  <h4>Sarah Johnson</h4>
+                  <p>Amoxicillin 500mg - 10 tablets</p>
+                  <span class="request-time">Requested 30 min ago</span>
+                </div>
+                <div class="request-actions">
+                  <button class="btn-approve">Approve</button>
+                  <button class="btn-reject">Reject</button>
+                </div>
+              </div>
+              <div class="request-item">
+                <div class="request-info">
+                  <h4>Mike Wilson</h4>
+                  <p>Ibuprofen 400mg - 20 tablets</p>
+                  <span class="request-time">Requested 1 hour ago</span>
+                </div>
+                <div class="request-actions">
+                  <button class="btn-approve">Approve</button>
+                  <button class="btn-reject">Reject</button>
+                </div>
+              </div>
+              <div class="request-item">
+                <div class="request-info">
+                  <h4>Emily Davis</h4>
+                  <p>Omeprazole 20mg - 14 capsules</p>
+                  <span class="request-time">Requested 2 hours ago</span>
+                </div>
+                <div class="request-actions">
+                  <button class="btn-approve">Approve</button>
+                  <button class="btn-reject">Reject</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Role switching functionality
+    const roleSwitchBtn = document.querySelector('.role-switch');
+    const roleModal = document.getElementById('roleModal');
+    const patientView = document.getElementById('patientView');
+    const pharmacistView = document.getElementById('pharmacistView');
+    const userRole = document.querySelector('.user-role');
+
+    function openRoleModal() {
+      roleModal.style.display = 'flex';
+    }
+
+    function closeRoleModal() {
+      roleModal.style.display = 'none';
+    }
+
+    function confirmRoleSwitch() {
+      const activeRole = document.querySelector('.role-option.active');
+      const role = activeRole.dataset.role;
+      
+      if (role === 'patient') {
+        patientView.classList.add('active');
+        pharmacistView.classList.remove('active');
+        userRole.textContent = 'Patient';
+      } else {
+        pharmacistView.classList.add('active');
+        patientView.classList.remove('active');
+        userRole.textContent = 'Pharmacist';
+      }
+      
+      closeRoleModal();
+    }
+
+    // Event listeners
+    roleSwitchBtn.addEventListener('click', openRoleModal);
+    
+    document.querySelectorAll('.role-option').forEach(option => {
+      option.addEventListener('click', () => {
+        document.querySelectorAll('.role-option').forEach(opt => opt.classList.remove('active'));
+        option.classList.add('active');
+      });
+    });
+
+    // Close modal when clicking outside
+    roleModal.addEventListener('click', (e) => {
+      if (e.target === roleModal) {
+        closeRoleModal();
+      }
+    });
+
+    // Sidebar toggle for mobile
+    const sidebarToggle = document.querySelector('.sidebar-toggle');
+    const sidebar = document.querySelector('.sidebar');
+    
+    sidebarToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('collapsed');
+    });
+
+    // Navigation functionality
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        if (link.classList.contains('logout')) return;
+        
+        e.preventDefault();
+        document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+        link.parentElement.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

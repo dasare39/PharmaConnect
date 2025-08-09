@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Create your PharmaConnect account as a patient or pharmacist.">
+  <title>Register | PharmaConnect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="registration.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">
+          <i class="fas fa-pills"></i>
+          <span>PharmaConnect</span>
+        </div>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html#features">Features</a></li>
+          <li><a href="../index.html#benefits">Benefits</a></li>
+          <li><a href="login.html" class="cta-nav">Login</a></li>
+        </ul>
+        <div class="mobile-menu-toggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="auth-icon">
+            <i class="fas fa-user-plus"></i>
+          </div>
+          <h1>Join PharmaConnect</h1>
+          <p>Create your account and start your health journey</p>
+        </div>
+
+        <form class="auth-form" action="#" method="POST" novalidate>
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <div class="input-wrapper">
+              <i class="fas fa-user"></i>
+              <input 
+                id="fullName" 
+                name="fullName" 
+                type="text" 
+                placeholder="Enter your full name" 
+                required 
+                autocomplete="name"
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="regEmail">Email Address</label>
+            <div class="input-wrapper">
+              <i class="fas fa-envelope"></i>
+              <input 
+                id="regEmail" 
+                name="email" 
+                type="email" 
+                placeholder="Enter your email address" 
+                required 
+                autocomplete="email"
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <div class="input-wrapper">
+              <i class="fas fa-lock"></i>
+              <input 
+                id="regPassword" 
+                name="password" 
+                type="password" 
+                placeholder="Create a strong password" 
+                required 
+                autocomplete="new-password" 
+                minlength="6"
+              >
+              <button type="button" class="password-toggle" aria-label="Toggle password visibility">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+            <div class="password-strength">
+              <div class="strength-bar">
+                <div class="strength-fill"></div>
+              </div>
+              <span class="strength-text">Password strength</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="accountType">Account Type</label>
+            <div class="input-wrapper">
+              <i class="fas fa-users"></i>
+              <select id="accountType" name="accountType" required>
+                <option value="">Select your account type</option>
+                <option value="patient">Patient</option>
+                <option value="pharmacist">Pharmacist</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-wrapper">
+              <input id="agree" name="agree" type="checkbox" required>
+              <span class="checkmark"></span>
+              I agree to the <a href="#" target="_blank">Terms of Service</a> and <a href="#" target="_blank">Privacy Policy</a>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-wrapper">
+              <input id="newsletter" name="newsletter" type="checkbox">
+              <span class="checkmark"></span>
+              Subscribe to our newsletter for health tips and updates
+            </label>
+          </div>
+
+          <button type="submit" class="btn-submit">
+            <span>Create Account</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <div class="auth-divider">
+          <span>or</span>
+        </div>
+
+        <div class="social-login">
+          <button class="btn-social btn-google">
+            <i class="fab fa-google"></i>
+            <span>Sign up with Google</span>
+          </button>
+          <button class="btn-social btn-facebook">
+            <i class="fab fa-facebook-f"></i>
+            <span>Sign up with Facebook</span>
+          </button>
+        </div>
+
+        <div class="auth-footer">
+          <p>Already have an account? <a href="login.html">Sign in here</a></p>
+        </div>
+      </div>
+
+      <div class="auth-visual">
+        <div class="visual-content">
+          <h2>Why Choose PharmaConnect?</h2>
+          <p>Join thousands of patients and pharmacists who trust our platform for safe, efficient medication management.</p>
+          <div class="features-list">
+            <div class="feature-item">
+              <i class="fas fa-shield-alt"></i>
+              <span>Bank-level Security</span>
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-user-md"></i>
+              <span>Licensed Pharmacists</span>
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-clock"></i>
+              <span>24/7 Support</span>
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-mobile-alt"></i>
+              <span>Mobile Access</span>
+            </div>
+          </div>
+        </div>
+        <div class="visual-image">
+          <img src="../images/osu-retail.jpg" alt="Modern pharmacy shelves" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+    const nav = document.querySelector('nav ul');
+    
+    mobileMenuToggle.addEventListener('click', () => {
+      nav.classList.toggle('active');
+    });
+
+    // Password visibility toggle
+    const passwordToggle = document.querySelector('.password-toggle');
+    const passwordInput = document.querySelector('#regPassword');
+    
+    passwordToggle.addEventListener('click', () => {
+      const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+      passwordInput.setAttribute('type', type);
+      passwordToggle.querySelector('i').classList.toggle('fa-eye');
+      passwordToggle.querySelector('i').classList.toggle('fa-eye-slash');
+    });
+
+    // Password strength indicator
+    const strengthFill = document.querySelector('.strength-fill');
+    const strengthText = document.querySelector('.strength-text');
+
+    passwordInput.addEventListener('input', () => {
+      const password = passwordInput.value;
+      const strength = calculatePasswordStrength(password);
+      updateStrengthIndicator(strength);
+    });
+
+    function calculatePasswordStrength(password) {
+      let score = 0;
+      if (password.length >= 6) score++;
+      if (password.length >= 8) score++;
+      if (/[a-z]/.test(password)) score++;
+      if (/[A-Z]/.test(password)) score++;
+      if (/[0-9]/.test(password)) score++;
+      if (/[^A-Za-z0-9]/.test(password)) score++;
+      return Math.min(score, 5);
+    }
+
+    function updateStrengthIndicator(strength) {
+      const percentage = (strength / 5) * 100;
+      const colors = ['#ff4444', '#ff8800', '#ffaa00', '#88cc00', '#44cc44'];
+      const texts = ['Very Weak', 'Weak', 'Fair', 'Good', 'Strong'];
+      
+      strengthFill.style.width = percentage + '%';
+      strengthFill.style.backgroundColor = colors[strength - 1] || '#ddd';
+      strengthText.textContent = texts[strength - 1] || 'Password strength';
+    }
+
+    // Form submission
+    const form = document.querySelector('.auth-form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Add your form submission logic here
+      console.log('Form submitted');
+    });
+  </script>
+</body>
+</html>
